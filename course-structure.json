@@ -1,0 +1,133 @@
+{
+  "version": "0.1.0-skeleton",
+  "course": "Курс по сетапу для команд",
+  "lastUpdated": "2026-06-26",
+  "commandPrefix": "kk",
+  "voiceCanon": "10-CLAUDE/style-guides/horoshiy-vopros-style-guide.md",
+  "principles": [
+    "Учим, делая. К концу курса у команды наполненная папка на их реальных данных.",
+    "Скилы помогают обобщать данные, но НИКОГДА не делают выводы за команду.",
+    "Голос Алексея: сухо, прямо, тире-паузы, самоирония, без эмодзи, без «вы должны»."
+  ],
+  "levels": [
+    {
+      "id": "1",
+      "name": "Рабочее состояние под ключ",
+      "description": "После этого уровня у команды стоит всё, чтобы повторять за ведущим. Хранилище + ассистент + синк + голос.",
+      "modules": [
+        { "id": "1.1", "title": "Зачем это всё", "slug": "zachem", "path": "lesson-modules/1-rabochee-sostoyanie/1.1-zachem/CLAUDE.md", "command": "kk-1-1", "format": "interactive", "estimatedMinutes": 10,
+          "description": "Картина сетапа: хранилище документов, ассистент, синхронизация, голос, транскрипты — и зачем каждый кусок.",
+          "objectives": ["Понять 5 частей сетапа и зачем они", "Понять две главные пользы: не теряем контекст между сессиями; не зависим от одной нейронки", "Захотеть собрать это у себя"] },
+        { "id": "1.2", "title": "Подписка и ассистент", "slug": "podpiska-i-assistent", "path": "lesson-modules/1-rabochee-sostoyanie/1.2-podpiska-i-assistent/CLAUDE.md", "command": "kk-1-2", "format": "guide", "estimatedMinutes": 25,
+          "description": "Письменный гайд: подписка на индустриального лидера ($20-старт), установка Claude Code (десктоп-приложение или IDE+плагин).",
+          "objectives": ["Оформить подписку на индустриального лидера", "Поставить Claude Code: десктоп-приложение либо IDE + плагин", "Запустить ассистента в первый раз"] },
+        { "id": "1.3", "title": "Первый разговор без терминала", "slug": "pervyy-razgovor", "path": "lesson-modules/1-rabochee-sostoyanie/1.3-pervyy-razgovor/CLAUDE.md", "command": "kk-1-3", "format": "interactive", "estimatedMinutes": 15,
+          "description": "Говорим с ассистентом по-русски, без команд терминала. Объясняем, кто я и что у меня за папка.",
+          "objectives": ["Понять, что команд учить не надо — говоришь по-русски", "Дать ассистенту контекст о себе", "Снять страх перед терминалом"] },
+        { "id": "1.4", "title": "Голосовой ввод", "slug": "golosovoy-vvod", "path": "lesson-modules/1-rabochee-sostoyanie/1.4-golosovoy-vvod/CLAUDE.md", "command": "kk-1-4", "format": "guide", "estimatedMinutes": 15,
+          "description": "Ставим программу голосового ввода (VoiceInk и аналоги). Диктовать быстрее, чем печатать.",
+          "objectives": ["Поставить голосовой ввод", "Продиктовать первую задачу голосом", "Понять, где это экономит время"] },
+        { "id": "1.5", "title": "Папка команды", "slug": "papka-komandy", "path": "lesson-modules/1-rabochee-sostoyanie/1.5-papka-komandy/CLAUDE.md", "command": "kk-1-5", "format": "interactive", "estimatedMinutes": 25,
+          "description": "Структура хранилища. Начинаем наполнять на СВОИХ данных из шаблона team-template.",
+          "objectives": ["Развернуть структуру папки из шаблона", "Положить первые реальные документы команды", "Понять, что лежит куда"] },
+        { "id": "1.6", "title": "Git и синхронизация", "slug": "git-sinhronizatsiya", "path": "lesson-modules/1-rabochee-sostoyanie/1.6-git-sinhronizatsiya/CLAUDE.md", "command": "kk-1-6", "format": "guide", "estimatedMinutes": 25,
+          "description": "Приватный репозиторий, коллабораторы, двухфакторка. Команда работает с одним хранилищем.",
+          "objectives": ["Создать приватный репозиторий команды", "Добавить коллабораторов и включить 2FA", "Сделать первый общий коммит"] },
+        { "id": "1.7", "title": "Чек рабочего состояния", "slug": "chek-sostoyaniya", "path": "lesson-modules/1-rabochee-sostoyanie/1.7-chek-sostoyaniya/CLAUDE.md", "command": "kk-1-7", "format": "interactive", "estimatedMinutes": 10,
+          "description": "Контрольный список: всё стоит, синкается, у каждого работает. Можно показывать что угодно — повторят.",
+          "objectives": ["Пройти чек-лист готовности", "Убедиться, что синк работает у всех", "Зафиксировать: команда в рабочем состоянии"] }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Основы ассистента",
+      "description": "База Claude Code по-русски, на данных команды. Адаптация механик; источник-ориентир — курс ccforpms.com.",
+      "modules": [
+        { "id": "2.1", "title": "Видим файлы", "slug": "vidim-fayly", "path": "lesson-modules/2-osnovy-assistenta/2.1-vidim-fayly/CLAUDE.md", "command": "kk-2-1", "format": "interactive", "estimatedMinutes": 15,
+          "description": "Редактор поверх папки (Obsidian/VS Code): видеть и править то, что делает ассистент.",
+          "objectives": ["Открыть папку в редакторе", "Видеть изменения ассистента", "Понять связку папка ↔ ассистент"] },
+        { "id": "2.2", "title": "Первые задачи", "slug": "pervye-zadachi", "path": "lesson-modules/2-osnovy-assistenta/2.2-pervye-zadachi/CLAUDE.md", "command": "kk-2-2", "format": "interactive", "estimatedMinutes": 25,
+          "description": "Чтение, трансформация документов, стили вывода — на реальных файлах команды.",
+          "objectives": ["Прочитать и пересобрать документ", "Сменить стиль вывода", "Сделать первую полезную задачу"] },
+        { "id": "2.3", "title": "Агенты", "slug": "agenty", "path": "lesson-modules/2-osnovy-assistenta/2.3-agenty/CLAUDE.md", "command": "kk-2-3", "format": "interactive", "estimatedMinutes": 20,
+          "description": "Клонируем ассистента для параллельной работы над несколькими кусками.",
+          "objectives": ["Запустить несколько агентов параллельно", "Понять, когда это ускоряет", "Собрать результаты вместе"] },
+        { "id": "2.4", "title": "Субагенты", "slug": "subagenty", "path": "lesson-modules/2-osnovy-assistenta/2.4-subagenty/CLAUDE.md", "command": "kk-2-4", "format": "interactive", "estimatedMinutes": 15,
+          "description": "Специализированные роли с собственной персоной под повторяющиеся задачи.",
+          "objectives": ["Создать субагента под роль команды", "Вызвать его на задаче", "Понять, чем роль отличается от обычного агента"] },
+        { "id": "2.5", "title": "Память проекта", "slug": "pamyat-proekta", "path": "lesson-modules/2-osnovy-assistenta/2.5-pamyat-proekta/CLAUDE.md", "command": "kk-2-5", "format": "interactive", "estimatedMinutes": 15,
+          "description": "Управляющий файл проекта (CLAUDE.md): где читать, как себя вести — один раз и навсегда.",
+          "objectives": ["Завести управляющий файл команды", "Записать туда правила и карту папки", "Проверить, что ассистент его читает"] },
+        { "id": "2.6", "title": "Навигация и гигиена", "slug": "navigatsiya", "path": "lesson-modules/2-osnovy-assistenta/2.6-navigatsiya/CLAUDE.md", "command": "kk-2-6", "format": "interactive", "estimatedMinutes": 15,
+          "description": "Режим планирования, горячие клавиши, управление контекстом — рабочая гигиена.",
+          "objectives": ["Включать режим планирования перед крупной задачей", "Знать базовые клавиши", "Управлять контекстом сессии"] }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Хранилище знаний команды",
+      "description": "Наполняем папку реальными данными так, чтобы её можно было спрашивать и строить на ней.",
+      "modules": [
+        { "id": "3.1", "title": "Транскрипты встреч", "slug": "transkripty", "path": "lesson-modules/3-hranilishche-znaniy/3.1-transkripty/CLAUDE.md", "command": "kk-3-1", "format": "guide", "estimatedMinutes": 20,
+          "description": "Granola и альтернативы. Все рабочие переговоры — в то же хранилище.",
+          "objectives": ["Поставить инструмент транскриптов", "Сложить первый транскрипт в папку", "Знать альтернативы Granola"] },
+        { "id": "3.2", "title": "Складываем рисёрч и данные", "slug": "rissrch-i-dannye", "path": "lesson-modules/3-hranilishche-znaniy/3.2-rissrch-i-dannye/CLAUDE.md", "command": "kk-3-2", "format": "interactive", "estimatedMinutes": 25,
+          "description": "Обзоры конкурентов, данные исследований, результаты — всё в кучу и структурно.",
+          "objectives": ["Сложить рисёрч и данные в хранилище", "Структурировать так, чтобы находилось", "Спросить папку про то, что уже есть"] },
+        { "id": "3.3", "title": "Синтетические персоны и гипотезы", "slug": "persony-gipotezy", "path": "lesson-modules/3-hranilishche-znaniy/3.3-persony-gipotezy/CLAUDE.md", "command": "kk-3-3", "format": "interactive", "estimatedMinutes": 25,
+          "description": "Заводим персон и реестр гипотез — то, на чём команда думает.",
+          "objectives": ["Завести синтетических персон", "Завести реестр гипотез со статусами", "Связать персон с данными"] },
+        { "id": "3.4", "title": "Дневник и STATE", "slug": "dnevnik-state", "path": "lesson-modules/3-hranilishche-znaniy/3.4-dnevnik-state/CLAUDE.md", "command": "kk-3-4", "format": "interactive", "estimatedMinutes": 20,
+          "description": "Управляющий файл STATE.md и дневник — где команда сейчас и куда идёт.",
+          "objectives": ["Завести STATE.md команды", "Вести дневник решений", "Понять, зачем единый управляющий файл"] },
+        { "id": "3.5", "title": "Целостность и поиск по хранилищу", "slug": "tselostnost-poisk", "path": "lesson-modules/3-hranilishche-znaniy/3.5-tselostnost-poisk/CLAUDE.md", "command": "kk-3-5", "format": "interactive", "estimatedMinutes": 20,
+          "description": "Спрашиваем папку, проверяем целостность, строим модельки — польза от собранного контекста.",
+          "objectives": ["Задать папке содержательный вопрос", "Проверить целостность данных", "Увидеть, как контекст улучшает решения"] }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Скилы",
+      "description": "Многоразовые навыки: чужие и свои. Принцип — скил помогает обобщать, но не решает за команду.",
+      "modules": [
+        { "id": "4.1", "title": "Что такое скил", "slug": "chto-takoe-skil", "path": "lesson-modules/4-skily/4.1-chto-takoe-skil/CLAUDE.md", "command": "kk-4-1", "format": "interactive", "estimatedMinutes": 15,
+          "description": "Скил = упакованная практика + доступ к хранилищам и инструментам. Зачем и когда.",
+          "objectives": ["Понять, что такое скил", "Понять разницу скил vs обычная просьба", "Вызвать готовый скил"] },
+        { "id": "4.2", "title": "Скилл-регистратор", "slug": "skill-registrator", "path": "lesson-modules/4-skily/4.2-skill-registrator/CLAUDE.md", "command": "kk-4-2", "format": "interactive", "estimatedMinutes": 15,
+          "description": "Регистрируем скилы так, чтобы ассистент звал их по-русски, без команд.",
+          "objectives": ["Подключить скилл-регистратор", "Вызвать скил обычной фразой", "Понять, как ассистент выбирает скил"] },
+        { "id": "4.3", "title": "Командная подборка скилов", "slug": "podborka-skilov", "path": "lesson-modules/4-skily/4.3-podborka-skilov/CLAUDE.md", "command": "kk-4-3", "format": "interactive", "estimatedMinutes": 20,
+          "description": "Аннотированная обновляемая подборка скилов для команд (из коллекции Алексея). Что брать под какую задачу.",
+          "objectives": ["Открыть аннотированную подборку", "Подключить нужные скилы себе", "Понять, какой скил под какую задачу"] },
+        { "id": "4.4", "title": "Общая коллекция команды", "slug": "obshchaya-kollektsiya", "path": "lesson-modules/4-skily/4.4-obshchaya-kollektsiya/CLAUDE.md", "command": "kk-4-4", "format": "interactive", "estimatedMinutes": 15,
+          "description": "Проверенную практику делаем доступной всей команде. Одна практика на всех.",
+          "objectives": ["Завести общую коллекцию скилов команды", "Положить туда проверенный скил", "Договориться о единой практике"] },
+        { "id": "4.5", "title": "Свой скил", "slug": "svoy-skil", "path": "lesson-modules/4-skily/4.5-svoy-skil/CLAUDE.md", "command": "kk-4-5", "format": "interactive", "estimatedMinutes": 25,
+          "description": "Упаковываем повторяющуюся рабочую практику команды в свой скил.",
+          "objectives": ["Найти повторяющуюся практику", "Упаковать её в скил", "Проверить и отдать команде"] }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Методология через скилы",
+      "description": "Применяем скилы к настоящей работе на реальных данных. Скил обобщает — выводы делает команда.",
+      "modules": [
+        { "id": "5.1", "title": "Гипотеза и РАТ", "slug": "gipoteza-rat", "path": "lesson-modules/5-metodologiya/5.1-gipoteza-rat/CLAUDE.md", "command": "kk-5-1", "format": "interactive", "estimatedMinutes": 30,
+          "description": "Формулируем минимальную гипотезу и проверяем рискованное допущение (RAT). Скил помогает оформить — решает команда.",
+          "objectives": ["Сформулировать гипотезу: если сделаем X — изменим поведение Y", "Найти рискованное допущение", "Спланировать проверку"] },
+        { "id": "5.2", "title": "JTBD", "slug": "jtbd", "path": "lesson-modules/5-metodologiya/5.2-jtbd/CLAUDE.md", "command": "kk-5-2", "format": "interactive", "estimatedMinutes": 25,
+          "description": "Работа клиента по полной формуле: когда я как роль делаю контекст — хочу изменение — чтобы результат.",
+          "objectives": ["Собрать JTBD по полной формуле", "Отделить работу от фичи", "Связать с данными хранилища"] },
+        { "id": "5.3", "title": "Признаки клиента и сегмент", "slug": "priznaki-klienta", "path": "lesson-modules/5-metodologiya/5.3-priznaki-klienta/CLAUDE.md", "command": "kk-5-3", "format": "interactive", "estimatedMinutes": 25,
+          "description": "У кого самый острый неудовлетворённый спрос. Признаки профиля, на ком целимся.",
+          "objectives": ["Описать признаки целевого клиента", "Выбрать сегмент", "Понять, где сейчас дистрибуция"] },
+        { "id": "5.4", "title": "ИКР и ТРИЗ", "slug": "ikr-triz", "path": "lesson-modules/5-metodologiya/5.4-ikr-triz/CLAUDE.md", "command": "kk-5-4", "format": "interactive", "estimatedMinutes": 25,
+          "description": "Формулируем противоречие и идеальный конечный результат — решение без компромисса.",
+          "objectives": ["Сформулировать противоречие", "Записать ИКР", "Найти ход без компромисса"] },
+        { "id": "5.5", "title": "Декомпозиция цели (STATE, ТМ-формат)", "slug": "dekompozitsiya-tseli", "path": "lesson-modules/5-metodologiya/5.5-dekompozitsiya-tseli/CLAUDE.md", "command": "kk-5-5", "format": "interactive", "estimatedMinutes": 30,
+          "description": "Шаги от старта до эндгейма, текущий шаг = узкое место. Итог курса: наполненная папка + рабочий процесс.",
+          "objectives": ["Разложить цель на шаги с критериями", "Отметить узкое место (один текущий шаг)", "Закрыть курс с наполненной папкой"] }
+      ]
+    }
+  ]
+}
