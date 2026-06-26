@@ -35,7 +35,7 @@
 
 ## 3. Голос
 
-Голос ведущего — голос Алексея. Канон: `/Users/lance/lance-claude/10-CLAUDE/style-guides/horoshiy-vopros-style-guide.md`.
+Голос ведущего — голос Алексея. Канон — скилл `/l-w-deai` (de-ai-humanizer, Lance Edition). Голос берём из него; при доводке сценариев применяй его правила к репликам в блоках `Говори:`.
 
 Коротко:
 

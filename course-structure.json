@@ -3,7 +3,7 @@
   "course": "Курс по сетапу для команд",
   "lastUpdated": "2026-06-26",
   "commandPrefix": "kk",
-  "voiceCanon": "10-CLAUDE/style-guides/horoshiy-vopros-style-guide.md",
+  "voiceCanon": "скилл /l-w-deai (de-ai-humanizer, Lance Edition) — голос Алексея берём из него",
   "principles": [
     "Учим, делая. К концу курса у команды наполненная папка на их реальных данных.",
     "Скилы помогают обобщать данные, но НИКОГДА не делают выводы за команду.",
