@@ -141,6 +141,20 @@
           "description": "Шаги от старта до эндгейма, текущий шаг = узкое место. Итог курса: наполненная папка + рабочий процесс.",
           "objectives": ["Разложить цель на шаги с критериями", "Отметить узкое место (один текущий шаг)", "Закрыть курс с наполненной папкой"] }
       ]
+    },
+    {
+      "id": "6",
+      "name": "Агент в Telegram",
+      "bonus": true,
+      "description": "Бонус-уровень, по желанию. Делаем уже настроенный Claude Code доступным в Telegram через официальный плагин Anthropic (channels). Тот же ассистент, та же папка, те же скилы — только теперь с телефона.",
+      "modules": [
+        { "id": "6.1", "title": "Claude Code в Telegram", "slug": "telegram-plugin", "path": "lesson-modules/6-agent-v-telegram/6.1-telegram-plugin/CLAUDE.md", "command": "kk-6-1", "format": "guide", "estimatedMinutes": 20,
+          "description": "Официальный Telegram-плагин Claude Code: бот через BotFather, /plugin install, --channels, спаривание, allowlist. Пишешь боту — отвечает твой Claude Code.",
+          "objectives": ["Поставить официальный Telegram-плагин и Bun", "Завести бота и подключить через --channels", "Спарить и закрыть доступ allowlist'ом"] },
+        { "id": "6.2", "title": "Всегда на связи и безопасно", "slug": "always-on-safety", "path": "lesson-modules/6-agent-v-telegram/6.2-always-on-safety/CLAUDE.md", "command": "kk-6-2", "format": "guide", "estimatedMinutes": 20,
+          "description": "Держим сессию живой (фоновый процесс / 24/7-машина), безопасность (allowlist, permission relay, не оставлять bypass-режим), ограничения Telegram-бота.",
+          "objectives": ["Понять, как держать ассистента на связи постоянно", "Настроить безопасный режим доступа", "Знать ограничения (нет истории/поиска)"] }
+      ]
     }
   ]
 }
