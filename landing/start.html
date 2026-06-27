@@ -78,11 +78,25 @@
   .warn b{color:var(--warn)}
   .ico{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:6px}
 
-  .ostoggle{display:inline-flex;background:var(--paper2);border:1px solid var(--line);border-radius:100px;padding:3px;gap:2px}
-  .ostoggle button{border:none;background:none;font-family:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:6px 15px;border-radius:100px;cursor:pointer;transition:.15s}
-  .ostoggle button.active{background:var(--accent);color:#fff}
+  .quiz{background:var(--card);border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);margin:8px 0 10px;scroll-margin-top:74px}
+  .quiz .eyebrow{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600;background:var(--paper2);padding:5px 12px;border-radius:100px}
+  .quiz h2{font-size:24px;margin:12px 0 6px}
+  .quiz .sub{font-size:15px;color:var(--muted);margin-bottom:8px;max-width:560px}
+  .q{margin-top:18px}
+  .qlabel{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:9px}
+  .opts{display:flex;gap:10px;flex-wrap:wrap}
+  .opts button{border:1.5px solid var(--line);background:#fff;font-family:inherit;font-size:14px;font-weight:600;color:var(--muted);
+    padding:11px 18px;border-radius:12px;cursor:pointer;transition:.15s;text-align:left}
+  .opts button small{display:block;font-weight:500;font-size:12px;color:var(--soft);margin-top:2px}
+  .opts button:hover{border-color:var(--accent2)}
+  .opts button.active{border-color:var(--accent);background:var(--paper2);color:var(--accent)}
+  .opts button.active small{color:var(--accent2)}
+  .quizedit{font-size:13.5px;color:var(--accent);text-decoration:none;font-weight:600}
+  .quizedit:hover{text-decoration:underline}
   body[data-os="mac"] .win-only{display:none}
   body[data-os="win"] .mac-only{display:none}
+  body[data-path="desktop"] .terminal-only{display:none}
+  body[data-path="terminal"] .desktop-only{display:none}
   .oshint{font-size:14px;color:var(--muted);margin:6px 0 18px}
   .oshint b{color:var(--accent)}
 
@@ -94,14 +108,11 @@
     border-radius:10px;padding:12px 16px;display:inline-block;margin:14px 0 6px}
 </style>
 </head>
-<body data-os="mac">
+<body data-os="mac" data-path="desktop">
 
 <div class="bar"><div class="in">
   <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Курс по сетапу</a>
-  <div class="ostoggle" role="tablist" aria-label="Операционная система">
-    <button data-os="mac">macOS</button>
-    <button data-os="win">Windows</button>
-  </div>
+  <a class="quizedit" href="#quiz">Изменить ответы</a>
 </div></div>
 
 <div class="hero">
@@ -122,6 +133,26 @@
   </nav>
 
   <div class="content">
+
+    <div class="quiz" id="quiz">
+      <div class="eyebrow">Ваш сетап</div>
+      <h2>Сначала — пара вопросов</h2>
+      <p class="sub">Ответьте, и гайд подстроится под вас: уберём всё лишнее, останется один путь без развилок. Ответы запомнятся в этом браузере.</p>
+      <div class="q">
+        <div class="qlabel">Ваша система</div>
+        <div class="opts" data-key="os">
+          <button data-val="mac">macOS</button>
+          <button data-val="win">Windows</button>
+        </div>
+      </div>
+      <div class="q">
+        <div class="qlabel">Как удобнее поставить ассистента</div>
+        <div class="opts" data-key="path">
+          <button data-val="desktop">Десктоп-приложение<small>проще, почти без терминала</small></button>
+          <button data-val="terminal">В терминале<small>гибче, так работает большинство</small></button>
+        </div>
+      </div>
+    </div>
 
     <section class="sec" id="s0">
       <h2><span class="ix">0</span>Введение</h2>
@@ -146,37 +177,38 @@
 
     <section class="sec" id="s1">
       <h2><span class="ix">1</span>Установка</h2>
-      <p>Ставим две вещи: подписку и сам ассистент. По шагам, с проверкой после каждого — чтобы не накопилось «что-то не так, а где, непонятно».</p>
-      <p class="oshint">Команды зависят от системы. Вверху выберите <b>macOS</b> или <b>Windows</b> — шаги подстроятся (по умолчанию определяю автоматически).</p>
+      <p>Ставим две вещи: подписку и сам ассистент. По шагам, с проверкой после каждого — чтобы не накопилось «что-то не так, а где, непонятно». Шаги уже под ваши ответы из опросника — лишнего не показываю.</p>
 
       <h3>Шаг 1. Подписка</h3>
       <p>Оформите подписку Claude Pro или Max (старт — $20) на <a href="https://claude.ai">claude.ai</a>. Это даёт ассистенту мозги.</p>
       <div class="check"><b>Проверка:</b> вы можете войти в аккаунт claude.ai с активной подпиской.</div>
 
-      <h3>Шаг 2. Поставить ассистента — выберите путь</h3>
-      <p>Два пути, оба рабочие. Если не знаете, что выбрать — берите путь А, потом всегда пересядете.</p>
+      <h3>Шаг 2. Поставить ассистента</h3>
 
-      <p style="margin-top:18px"><b>Путь А — десктоп-приложение</b> (проще, почти без терминала)</p>
-      <ol class="num">
-        <li>Скачайте приложение Claude с <a href="https://claude.ai/download">claude.ai/download</a> и установите как обычную программу.</li>
-        <li>Откройте его и войдите под своей подпиской (см. Шаг 3).</li>
-      </ol>
-      <div class="note">Выбрали этот путь — терминал ниже можно пропустить и идти к Шагу 3.</div>
+      <div class="desktop-only">
+        <p>Десктоп-приложение — самый мягкий путь, почти без терминала.</p>
+        <ol class="num">
+          <li>Скачайте приложение Claude с <a href="https://claude.ai/download">claude.ai/download</a> и установите как обычную программу.</li>
+          <li>Откройте его — на следующем шаге войдёте под подпиской.</li>
+        </ol>
+        <div class="check"><b>Проверка:</b> приложение Claude установлено и открывается.</div>
+      </div>
 
-      <p style="margin-top:22px"><b>Путь Б — терминал</b> (гибче; так работает большинство)</p>
-      <p>Сначала откройте терминал — то самое окно для команд.</p>
-      <div class="mac-only"><p style="margin:2px 0 6px">Нажмите <span class="kbd">Cmd + Пробел</span>, наберите «Terminal», нажмите Enter.</p></div>
-      <div class="win-only"><p style="margin:2px 0 6px">Нажмите клавишу <span class="kbd">Windows</span>, наберите «PowerShell», нажмите Enter.</p></div>
-      <p>Появится окно с мигающим курсором — это место, куда вводят команды. Всё нормально, так и должно быть.</p>
+      <div class="terminal-only">
+        <p>Сначала откройте терминал — то самое окно для команд.</p>
+        <div class="mac-only"><p style="margin:2px 0 6px">Нажмите <span class="kbd">Cmd + Пробел</span>, наберите «Terminal», нажмите Enter.</p></div>
+        <div class="win-only"><p style="margin:2px 0 6px">Нажмите клавишу <span class="kbd">Windows</span>, наберите «PowerShell», нажмите Enter.</p></div>
+        <p>Появится окно с мигающим курсором — это место, куда вводят команды. Всё нормально, так и должно быть.</p>
 
-      <p style="margin-top:16px">Теперь поставьте ассистента. Скопируйте команду, вставьте, нажмите Enter:</p>
-      <div class="mac-only"><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
-      <div class="win-only"><div class="code">irm https://claude.ai/install.ps1 | iex</div></div>
+        <p style="margin-top:16px">Теперь поставьте ассистента. Скопируйте команду, вставьте, нажмите Enter:</p>
+        <div class="mac-only"><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+        <div class="win-only"><div class="code">irm https://claude.ai/install.ps1 | iex</div></div>
 
-      <div class="warn"><b>На этом спотыкаются все:</b> после установки полностью закройте окно терминала и откройте новое. Это нужно, чтобы система увидела свежепоставленную программу. Не закроете — следующий шаг выдаст «command not found».</div>
-      <p>В новом окне проверьте установку:</p>
-      <div class="code">claude --version</div>
-      <div class="check"><b>Проверка:</b> показала номер версии — ассистент стоит. Написала «command not found» — закройте терминал, откройте заново, повторите.</div>
+        <div class="warn"><b>На этом спотыкаются все:</b> после установки полностью закройте окно терминала и откройте новое. Это нужно, чтобы система увидела свежепоставленную программу. Не закроете — следующий шаг выдаст «command not found».</div>
+        <p>В новом окне проверьте установку:</p>
+        <div class="code">claude --version</div>
+        <div class="check"><b>Проверка:</b> показала номер версии — ассистент стоит. Написала «command not found» — закройте терминал, откройте заново, повторите.</div>
+      </div>
 
       <h3>Шаг 3. Вход под подпиской</h3>
       <p>Запустите ассистента: в терминале наберите <span class="kbd">claude</span> (или просто откройте десктоп-приложение). Он предложит войти через браузер.</p>
@@ -204,12 +236,14 @@
 
       <h3>Шаг 2. Запустите ассистента В папке курса</h3>
       <div class="warn"><b>Ключевой момент:</b> ассистент видит только ту папку, из которой запущен. Запустите его из папки курса — иначе он не найдёт учебные материалы.</div>
-      <ul class="clean">
-        <li><b>Десктоп-приложение:</b> откройте в нём папку курса как рабочую.</li>
-        <li><b>Через терминал:</b> откройте папку курса в проводнике, правой кнопкой → <span class="mac-only">«New Terminal at Folder»</span><span class="win-only">«Открыть в терминале»</span>, затем наберите <span class="kbd">claude</span>. Или вручную:</li>
-      </ul>
-      <div class="code">cd путь/к/папке/курса
+      <div class="desktop-only">
+        <p>В приложении Claude откройте папку курса как рабочую (File → Open Folder, выберите папку курса).</p>
+      </div>
+      <div class="terminal-only">
+        <p>Откройте папку курса в проводнике, правой кнопкой → <span class="mac-only">«New Terminal at Folder»</span><span class="win-only">«Открыть в терминале»</span>, затем наберите <span class="kbd">claude</span>. Или вручную:</p>
+        <div class="code">cd путь/к/папке/курса
 claude</div>
+      </div>
 
       <h3>Шаг 3. Первая команда</h3>
       <p>Ассистент открыт в папке курса. Наберите:</p>
@@ -229,10 +263,26 @@ claude</div>
 
 <script>
 (function(){
-  var b=document.body, btns=document.querySelectorAll('.ostoggle button');
-  function set(os){b.setAttribute('data-os',os);btns.forEach(function(x){x.classList.toggle('active',x.getAttribute('data-os')===os);});}
-  btns.forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-os'));});});
-  set(/Win/i.test(navigator.userAgent||navigator.platform||'')?'win':'mac');
+  var b=document.body, KEY='kk-setup-quiz';
+  var saved={}; try{saved=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+  var autoOS=/Win/i.test(navigator.userAgent||navigator.platform||'')?'win':'mac';
+  var defaults={os:autoOS, path:'desktop'};
+  function apply(key,val){
+    b.setAttribute('data-'+key,val);
+    var g=document.querySelector('.opts[data-key="'+key+'"]');
+    if(g) g.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x.getAttribute('data-val')===val);});
+  }
+  document.querySelectorAll('.opts').forEach(function(g){
+    var key=g.getAttribute('data-key');
+    var val=saved[key]||defaults[key]||g.querySelector('button').getAttribute('data-val');
+    apply(key,val);
+    g.querySelectorAll('button').forEach(function(x){
+      x.addEventListener('click',function(){
+        var v=x.getAttribute('data-val'); apply(key,v);
+        saved[key]=v; try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+      });
+    });
+  });
 })();
 </script>
 
