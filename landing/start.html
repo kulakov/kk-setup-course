@@ -272,6 +272,19 @@ claude</div>
     var g=document.querySelector('.opts[data-key="'+key+'"]');
     if(g) g.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x.getAttribute('data-val')===val);});
   }
+  function renumber(){
+    document.querySelectorAll('.sec').forEach(function(sec){
+      var n=0;
+      sec.querySelectorAll('h3').forEach(function(h){
+        if(h.dataset.title===undefined){
+          var m=h.textContent.match(/^\s*Шаг\s+\d+\.\s*(.+)$/);
+          if(!m) return; h.dataset.title=m[1];
+        }
+        if(h.offsetParent!==null){ n++; h.textContent='Шаг '+n+'. '+h.dataset.title; }
+        else { h.textContent=h.dataset.title; }
+      });
+    });
+  }
   document.querySelectorAll('.opts').forEach(function(g){
     var key=g.getAttribute('data-key');
     var val=saved[key]||defaults[key]||g.querySelector('button').getAttribute('data-val');
@@ -280,9 +293,11 @@ claude</div>
       x.addEventListener('click',function(){
         var v=x.getAttribute('data-val'); apply(key,v);
         saved[key]=v; try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+        renumber();
       });
     });
   });
+  renumber();
 })();
 </script>
 
