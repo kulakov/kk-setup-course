@@ -6,65 +6,84 @@
 <title>Курс по сетапу для команд</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Piazzolla:opsz,wght@8..30,400;8..30,600;8..30,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Piazzolla:opsz,wght@8..30,400;8..30,500;8..30,600;8..30,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#16140f; --paper:#f6f3ec; --paper2:#efeadf; --line:#ddd6c6;
-    --muted:#6c655a; --accent:#9a5b2c; --accent-soft:#c98b53;
+    --ink:#17150f; --paper:#f7f4ec; --paper2:#efeadd; --card:#fbf9f3; --line:#e0d9c8;
+    --muted:#6f685b; --soft:#928a79; --accent:#9a5424; --accent2:#bd7438;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
-  h1,h2,h3{font-family:'Piazzolla',Georgia,serif;font-weight:700;line-height:1.12;letter-spacing:-.01em}
-  .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:'Piazzolla',Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.012em}
+  .eyebrow{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
   .muted{color:var(--muted)}
+  a{color:inherit}
 
-  header{padding:84px 0 56px;border-bottom:1px solid var(--line)}
-  h1{font-size:clamp(40px,7vw,72px);margin:18px 0 22px}
-  .lede{font-size:clamp(18px,2.4vw,22px);max-width:640px;color:#2c2820}
-  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:34px;background:var(--ink);color:var(--paper);
-    padding:14px 22px;border-radius:2px;text-decoration:none;font-weight:600;font-size:15px;transition:.15s}
-  .cta:hover{background:var(--accent)}
-  .cta svg{width:16px;height:16px}
-  .cmd{font-family:'SF Mono',ui-monospace,monospace;background:var(--paper2);border:1px solid var(--line);
-    padding:2px 7px;border-radius:3px;font-size:.92em}
+  /* top bar */
+  .bar{border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{font-family:'Piazzolla',serif;font-weight:600;font-size:15px;letter-spacing:.02em}
+  .brand span{color:var(--accent)}
+  .barlink{font-size:13.5px;color:var(--muted);text-decoration:none}
+  .barlink:hover{color:var(--ink)}
 
-  section{padding:60px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
-  .sub{color:var(--muted);max-width:560px;margin-bottom:34px}
+  /* hero */
+  header{padding:90px 0 70px;border-bottom:1px solid var(--line);
+    background:radial-gradient(120% 90% at 88% -10%,rgba(154,84,36,.08),transparent 55%)}
+  h1{font-size:clamp(42px,7.4vw,80px);margin:20px 0 24px;max-width:14ch}
+  .lede{font-size:clamp(18px,2.3vw,22px);max-width:600px;color:#322d23}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:15px;border-radius:3px;transition:.15s}
+  .btn-primary{background:var(--ink);color:var(--paper);padding:14px 22px}
+  .btn-primary:hover{background:var(--accent)}
+  .btn-ghost{color:var(--ink);padding:14px 8px;border-bottom:1px solid transparent}
+  .btn-ghost:hover{border-bottom-color:var(--accent)}
+  .btn svg{width:16px;height:16px}
+
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(27px,4vw,38px);margin-bottom:12px}
+  .sub{color:var(--muted);max-width:600px;margin-bottom:36px;font-size:16px}
+  .cmd{font-family:'SF Mono',ui-monospace,monospace;background:var(--paper2);border:1px solid var(--line);padding:2px 7px;border-radius:3px;font-size:.9em}
 
   .grid{display:grid;gap:18px}
-  .g3{grid-template-columns:repeat(3,1fr)}
-  .g2{grid-template-columns:repeat(2,1fr)}
-  @media(max-width:680px){.g3,.g2{grid-template-columns:1fr}header{padding:60px 0 44px}}
-  .card{background:var(--paper2);border:1px solid var(--line);border-radius:4px;padding:22px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:720px){.g3,.g2{grid-template-columns:1fr}header{padding:64px 0 50px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
   .card .ic{width:26px;height:26px;color:var(--accent);margin-bottom:14px}
   .card h3{font-size:18px;margin-bottom:7px}
-  .card p{font-size:14.5px;color:#48433a}
+  .card p{font-size:14.5px;color:#4b463c}
 
-  .lvl{display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+  /* program */
+  .lvl{display:flex;gap:22px;padding:20px 0;border-top:1px solid var(--line)}
   .lvl:first-child{border-top:none}
-  .lvl .n{font-family:'Piazzolla',serif;font-size:30px;font-weight:700;color:var(--accent-soft);min-width:54px;line-height:1}
-  .lvl h3{font-size:19px;margin-bottom:5px}
-  .lvl p{font-size:14.5px;color:#48433a;max-width:560px}
+  .lvl .n{font-family:'Piazzolla',serif;font-size:13px;font-weight:600;color:var(--accent);min-width:74px;letter-spacing:.06em;text-transform:uppercase;padding-top:5px}
+  .lvl h3{font-size:19px;margin-bottom:4px}
+  .lvl p{font-size:14.5px;color:#4b463c;max-width:560px}
 
-  .principle{background:var(--ink);color:var(--paper);border:none}
-  .principle .wrap{padding-top:64px;padding-bottom:64px}
-  .principle .eyebrow{color:var(--accent-soft)}
-  .principle p{font-family:'Piazzolla',serif;font-size:clamp(22px,3.4vw,32px);line-height:1.3;max-width:680px;margin-top:14px}
+  /* principle */
+  .band{background:var(--ink);border:none}
+  .band .eyebrow{color:var(--accent2)}
+  .band p{font-family:'Piazzolla',serif;font-size:clamp(23px,3.6vw,34px);line-height:1.28;max-width:720px;margin-top:14px;color:var(--paper)}
 
-  ol.steps{list-style:none;counter-reset:s;display:grid;gap:14px;max-width:620px}
-  ol.steps li{counter-increment:s;position:relative;padding:16px 18px 16px 56px;background:var(--paper2);border:1px solid var(--line);border-radius:4px;font-size:15px}
-  ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:26px;height:26px;background:var(--ink);
-    color:var(--paper);border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;font-family:'Inter'}
-  ol.steps b{color:var(--ink);font-weight:600}
-  ol.steps a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(154,91,44,.35)}
-  ol.steps a:hover{border-bottom-color:var(--accent)}
-  .firststep{margin:6px 0 26px;font-size:15px;color:var(--muted)}
-  .firststep b{color:var(--ink)}
+  /* stepper */
+  .steps{position:relative;margin-top:34px;max-width:680px}
+  .step{position:relative;display:flex;gap:20px;padding-bottom:26px}
+  .step:last-child{padding-bottom:0}
+  .step::before{content:"";position:absolute;left:17px;top:38px;bottom:-4px;width:2px;background:var(--line)}
+  .step:last-child::before{display:none}
+  .step .dot{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--paper);border:2px solid var(--accent);
+    color:var(--accent);display:grid;place-items:center;font-weight:700;font-family:'Piazzolla',serif;font-size:15px;z-index:1}
+  .step.go .dot{background:var(--accent);color:var(--paper)}
+  .step .body{padding-top:5px}
+  .step h3{font-size:18px;margin-bottom:4px}
+  .step p{font-size:14.5px;color:#4b463c}
+  .step a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(154,84,36,.32);font-weight:500}
+  .step a:hover{border-bottom-color:var(--accent)}
+  .startcta{margin-top:30px}
 
-  footer{padding:46px 0 70px}
+  footer{padding:48px 0 72px}
   footer p{font-size:13.5px;color:var(--muted)}
   footer a{color:var(--accent);text-decoration:none}
   footer a:hover{text-decoration:underline}
@@ -72,15 +91,21 @@
 </head>
 <body>
 
+<div class="bar"><div class="wrap">
+  <div class="brand">Курс&nbsp;<span>·</span>&nbsp;Сетап для команд</div>
+  <a class="barlink" href="#start">Как начать →</a>
+</div></div>
+
 <header>
   <div class="wrap">
-    <div class="eyebrow">Курс для команд</div>
-    <h1>Сетап для работы с&nbsp;нейросетями</h1>
-    <p class="lede">Рабочая среда, которую команда собирает за курс — и сразу на своих данных. Проходится внутри ассистента: он же и ведущий. К концу у вас наполненная папка-хранилище, синхронизация и единая практика.</p>
-    <a class="cta" href="#start">
-      Как начать
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
+    <div class="eyebrow">Курс для команд · проходится в ассистенте</div>
+    <h1>Сетап для работы с нейросетями</h1>
+    <p class="lede">Рабочую среду команда собирает за курс — и сразу на своих данных. Ассистент сам ведёт вас по модулям. К концу — наполненная папка-хранилище, синхронизация и единая практика.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#start">Начать за 20 минут
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#program">Посмотреть программу</a>
+    </div>
   </div>
 </header>
 
@@ -88,17 +113,17 @@
   <div class="wrap">
     <div class="eyebrow">Зачем</div>
     <h2>Идея простая</h2>
-    <p class="sub">Собираем в кучу всё, что у команды есть — рисёрч, данные, обзоры, транскрипты встреч. Кладём в структурированную папку. Дальше с ней может работать любая нейронка и любой человек в команде.</p>
+    <p class="sub">Собираем в кучу всё, что у команды есть — рисёрч, данные, обзоры, транскрипты встреч. Кладём в структурированную папку. Дальше с ней работает любая нейронка и любой человек в команде.</p>
     <div class="grid g2">
       <div class="card">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M12 7v5l3 2"/></svg>
-        <h3>Не теряете контекст между сессиями</h3>
+        <h3>Контекст не теряется между сессиями</h3>
         <p>Начали новый разговор — не объясняете всё заново. Ассистент знает, где читать. Папка помнит за вас.</p>
       </div>
       <div class="card">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 12h6"/></svg>
-        <h3>Не зависите от одной нейронки</h3>
-        <p>Контекст лежит в папке, а не в голове у одной модели. Вышла модель получше — берёте её, она работает с тем же хранилищем.</p>
+        <h3>Нет зависимости от одной нейронки</h3>
+        <p>Контекст лежит в папке, а не в голове у модели. Вышла модель получше — берёте её, она работает с тем же хранилищем.</p>
       </div>
     </div>
   </div>
@@ -106,27 +131,27 @@
 
 <section>
   <div class="wrap">
-    <div class="eyebrow">Что получите к концу</div>
+    <div class="eyebrow">Что получите</div>
     <h2>Рабочее состояние под ключ</h2>
     <div class="grid g3" style="margin-top:30px">
-      <div class="card"><h3>Среда</h3><p>Ассистент, голосовой ввод, синхронизация через git — стоит у всех.</p></div>
+      <div class="card"><h3>Среда</h3><p>Ассистент, голосовой ввод, синхронизация через git — стоит у всех в команде.</p></div>
       <div class="card"><h3>Хранилище</h3><p>Наполненная папка на ваших настоящих данных, которую можно спрашивать.</p></div>
       <div class="card"><h3>Практика</h3><p>Общая коллекция скилов и единый рабочий процесс на всю команду.</p></div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="program">
   <div class="wrap">
     <div class="eyebrow">Программа</div>
     <h2>Пять уровней</h2>
-    <p class="sub">Полный курс. Первый уровень приводит команду в рабочее состояние — дальше можно показывать что угодно, рассчитывая, что повторят.</p>
+    <p class="sub">Первый уровень приводит команду в рабочее состояние — дальше можно показывать что угодно, рассчитывая, что повторят.</p>
     <div>
-      <div class="lvl"><div class="n">1</div><div><h3>Рабочее состояние под ключ</h3><p>Подписка, ассистент, голосовой ввод, папка команды, git. После уровня всё стоит и синкается.</p></div></div>
-      <div class="lvl"><div class="n">2</div><div><h3>Основы ассистента</h3><p>Файлы, первые задачи, агенты, субагенты, память проекта, навигация — на данных команды.</p></div></div>
-      <div class="lvl"><div class="n">3</div><div><h3>Хранилище знаний команды</h3><p>Транскрипты, рисёрч, персоны, гипотезы, STATE — папку можно спрашивать и строить на ней.</p></div></div>
-      <div class="lvl"><div class="n">4</div><div><h3>Скилы</h3><p>Чужие и свои. Аннотированная подборка для команд и общая коллекция — одна практика на всех.</p></div></div>
-      <div class="lvl"><div class="n">5</div><div><h3>Методология через скилы</h3><p>Гипотеза, РАТ, JTBD, признаки клиента, ИКР, декомпозиция цели — на реальных данных.</p></div></div>
+      <div class="lvl"><div class="n">Уровень 1</div><div><h3>Рабочее состояние под ключ</h3><p>Подписка, ассистент, голосовой ввод, папка команды, git. После уровня всё стоит и синкается.</p></div></div>
+      <div class="lvl"><div class="n">Уровень 2</div><div><h3>Основы ассистента</h3><p>Файлы, первые задачи, агенты, субагенты, память проекта, навигация — на данных команды.</p></div></div>
+      <div class="lvl"><div class="n">Уровень 3</div><div><h3>Хранилище знаний команды</h3><p>Транскрипты, рисёрч, персоны, гипотезы, STATE — папку можно спрашивать и строить на ней.</p></div></div>
+      <div class="lvl"><div class="n">Уровень 4</div><div><h3>Скилы</h3><p>Чужие и свои. Аннотированная подборка для команд и общая коллекция — одна практика на всех.</p></div></div>
+      <div class="lvl"><div class="n">Уровень 5</div><div><h3>Методология через скилы</h3><p>Гипотеза, РАТ, JTBD, признаки клиента, ИКР, декомпозиция цели — на реальных данных.</p></div></div>
     </div>
   </div>
 </section>
@@ -139,17 +164,17 @@
     <div class="grid g2">
       <div class="card">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-        <h3>На своих данных</h3><p>Главный путь. Наполняете папку настоящими материалами команды — к концу курса это ваше рабочее хранилище, а не учебное.</p>
+        <h3>На своих данных</h3><p>Главный путь. Наполняете папку настоящими материалами команды — к концу это рабочее хранилище, а не учебное.</p>
       </div>
       <div class="card">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
-        <h3>На готовом примере «Тембр»</h3><p>Вымышленный b2b-стартап с уже наполненной папкой. Удобно потрогать механику, если своих данных пока нет под рукой.</p>
+        <h3>На готовом примере «Тембр»</h3><p>Вымышленный b2b-стартап с уже наполненной папкой. Если своих данных пока нет под рукой.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="principle">
+<section class="band">
   <div class="wrap">
     <div class="eyebrow">Один принцип важнее остальных</div>
     <p>Скилы и ассистент помогают команде обобщать данные. Но выводы делает команда, не скил.</p>
@@ -159,23 +184,22 @@
 <section id="start">
   <div class="wrap">
     <div class="eyebrow">Как начать</div>
-    <h2>Первый шаг — прямо сейчас</h2>
-    <p class="firststep">Один путь, без развилок на старте. Начните с установки — гайд ведёт по шагам, дальше ассистент сам.</p>
-    <a class="cta" href="../lesson-modules/0-getting-started/INSTALL.md">
-      Открыть гайд установки
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
-    <ol class="steps" style="margin-top:28px">
-      <li><b>Поставьте подписку и Claude Code</b> — тариф $20 у индустриального лидера + десктоп-приложение или IDE с плагином. Пошагово — в <a href="../lesson-modules/0-getting-started/INSTALL.md">гайде установки</a>.</li>
-      <li><b>Откройте папку курса</b> в Claude Code как рабочую.</li>
-      <li><b>Наберите <span class="cmd">/kk-1-1</span></b> — стартует первый модуль. Ассистент спросит: ваши данные или «Тембр», и поведёт сам.</li>
-    </ol>
+    <h2>Уровень 0 — до курса, без ассистента</h2>
+    <p class="sub">Единственная часть руками: подписка и установка. Минут 15-20, один раз. Структура — с проверенного онбординга <a href="https://ccforpms.com" style="color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(154,84,36,.32)">ccforpms.com</a>.</p>
+    <div class="steps">
+      <div class="step"><div class="dot">0</div><div class="body"><h3>Введение</h3><p>Что понадобится и чего бояться не надо. <a href="../lesson-modules/0-getting-started/0.0-vvedenie.md">Открыть →</a></p></div></div>
+      <div class="step"><div class="dot">1</div><div class="body"><h3>Установка</h3><p>Подписка и ассистент на вашу машину — пошагово, с проверкой на каждом этапе. <a href="../lesson-modules/0-getting-started/0.1-ustanovka.md">Открыть →</a></p></div></div>
+      <div class="step"><div class="dot">2</div><div class="body"><h3>Старт</h3><p>Забрать файлы курса, запустить ассистента в папке курса. <a href="../lesson-modules/0-getting-started/0.2-start.md">Открыть →</a></p></div></div>
+      <div class="step go"><div class="dot">→</div><div class="body"><h3>Первая команда</h3><p>В ассистенте наберите <span class="cmd">/kk-1-1</span> — дальше он ведёт сам и спросит: ваши данные или «Тембр».</p></div></div>
+    </div>
+    <a class="btn btn-primary startcta" href="../lesson-modules/0-getting-started/INSTALL.md">Открыть гайд установки
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>Механику «курс проходится внутри инструмента» мы подсмотрели у <a href="https://ccforpms.com">Claude Code for PMs</a> (Carl Vellotti). Содержание и сетап — наши.</p>
+    <p>Механику «курс проходится внутри инструмента» и структуру онбординга мы подсмотрели у <a href="https://ccforpms.com">Claude Code for PMs</a> (Carl Vellotti). Содержание и сетап — наши.</p>
   </div>
 </footer>
 
