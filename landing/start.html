@@ -9,9 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Piazzolla:opsz,wght@8..30,400;8..30,500;8..30,600;8..30,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#17150f; --paper:#f7f4ec; --paper2:#efeadd; --card:#fbf9f3; --line:#e0d9c8;
-    --muted:#6f685b; --soft:#928a79; --accent:#9a5424; --accent2:#bd7438;
-    --code:#221f17; --ok:#3f7a3a; --okbg:#eef4ea; --warnbg:#f7efe2; --warn:#9a6a1a;
+    --ink:#231a14; --paper:#fff9f2; --paper2:#fff3e6; --card:#ffffff; --line:#f0e6d8;
+    --muted:#7a6f63; --soft:#a99a86; --accent:#ff6a3d; --accent2:#ff8a5c;
+    --code:#241b13; --ok:#15b277; --okbg:#eafaf1; --warnbg:#fff3e0; --warn:#c47e1a;
+    --shadow:0 12px 34px -16px rgba(180,90,40,.2);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -77,12 +78,12 @@
   .warn b{color:var(--warn)}
   .ico{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:6px}
 
-  .handoff{margin-top:30px;background:var(--ink);color:var(--paper);border-radius:8px;padding:26px}
-  .handoff .eyebrow{color:var(--accent2)}
-  .handoff h3{color:#fff;font-size:22px;margin:8px 0 8px}
-  .handoff p{color:#d8d2c4;font-size:15px}
-  .handoff .big{font-family:'SF Mono',ui-monospace,monospace;font-size:22px;color:#fff;background:#26221a;
-    border:1px solid #3a342a;border-radius:6px;padding:12px 16px;display:inline-block;margin:14px 0 6px}
+  .handoff{margin-top:30px;background:linear-gradient(120deg,var(--accent),var(--warn));border-radius:20px;padding:28px;box-shadow:0 18px 44px -18px rgba(255,140,60,.55)}
+  .handoff .eyebrow{color:#fff;background:rgba(255,255,255,.22);display:inline-block;padding:5px 12px;border-radius:100px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .handoff h3{color:#fff;font-size:22px;margin:10px 0 8px}
+  .handoff p{color:rgba(255,255,255,.92);font-size:15px}
+  .handoff .big{font-family:'SF Mono',ui-monospace,monospace;font-size:22px;color:#fff;background:rgba(0,0,0,.2);
+    border-radius:10px;padding:12px 16px;display:inline-block;margin:14px 0 6px}
 </style>
 </head>
 <body>
