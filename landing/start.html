@@ -78,6 +78,14 @@
   .warn b{color:var(--warn)}
   .ico{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:6px}
 
+  .ostoggle{display:inline-flex;background:var(--paper2);border:1px solid var(--line);border-radius:100px;padding:3px;gap:2px}
+  .ostoggle button{border:none;background:none;font-family:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:6px 15px;border-radius:100px;cursor:pointer;transition:.15s}
+  .ostoggle button.active{background:var(--accent);color:#fff}
+  body[data-os="mac"] .win-only{display:none}
+  body[data-os="win"] .mac-only{display:none}
+  .oshint{font-size:14px;color:var(--muted);margin:6px 0 18px}
+  .oshint b{color:var(--accent)}
+
   .handoff{margin-top:30px;background:linear-gradient(120deg,var(--accent),var(--warn));border-radius:20px;padding:28px;box-shadow:0 18px 44px -18px rgba(255,140,60,.55)}
   .handoff .eyebrow{color:#fff;background:rgba(255,255,255,.22);display:inline-block;padding:5px 12px;border-radius:100px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
   .handoff h3{color:#fff;font-size:22px;margin:10px 0 8px}
@@ -86,11 +94,14 @@
     border-radius:10px;padding:12px 16px;display:inline-block;margin:14px 0 6px}
 </style>
 </head>
-<body>
+<body data-os="mac">
 
 <div class="bar"><div class="in">
   <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Курс по сетапу</a>
-  <span class="barbrand">С чего начать</span>
+  <div class="ostoggle" role="tablist" aria-label="Операционная система">
+    <button data-os="mac">macOS</button>
+    <button data-os="win">Windows</button>
+  </div>
 </div></div>
 
 <div class="hero">
@@ -136,6 +147,7 @@
     <section class="sec" id="s1">
       <h2><span class="ix">1</span>Установка</h2>
       <p>Ставим две вещи: подписку и сам ассистент. По шагам, с проверкой после каждого — чтобы не накопилось «что-то не так, а где, непонятно».</p>
+      <p class="oshint">Команды зависят от системы. Вверху выберите <b>macOS</b> или <b>Windows</b> — шаги подстроятся (по умолчанию определяю автоматически).</p>
 
       <h3>Шаг 1. Подписка</h3>
       <p>Оформите подписку Claude Pro или Max (старт — $20) на <a href="https://claude.ai">claude.ai</a>. Это даёт ассистенту мозги.</p>
@@ -153,17 +165,13 @@
 
       <p style="margin-top:22px"><b>Путь Б — терминал</b> (гибче; так работает большинство)</p>
       <p>Сначала откройте терминал — то самое окно для команд.</p>
-      <div><span class="os">Mac</span></div>
-      <p style="margin:2px 0 6px">Нажмите <span class="kbd">Cmd + Пробел</span>, наберите «Terminal», нажмите Enter.</p>
-      <div><span class="os">Windows</span></div>
-      <p style="margin:2px 0 6px">Нажмите клавишу Windows, наберите «PowerShell», нажмите Enter.</p>
+      <div class="mac-only"><p style="margin:2px 0 6px">Нажмите <span class="kbd">Cmd + Пробел</span>, наберите «Terminal», нажмите Enter.</p></div>
+      <div class="win-only"><p style="margin:2px 0 6px">Нажмите клавишу <span class="kbd">Windows</span>, наберите «PowerShell», нажмите Enter.</p></div>
       <p>Появится окно с мигающим курсором — это место, куда вводят команды. Всё нормально, так и должно быть.</p>
 
-      <p style="margin-top:16px">Теперь поставьте ассистента. Скопируйте команду под свою систему, вставьте, нажмите Enter:</p>
-      <div><span class="os">Mac</span></div>
-      <div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
-      <div><span class="os">Windows · PowerShell</span></div>
-      <div class="code">irm https://claude.ai/install.ps1 | iex</div>
+      <p style="margin-top:16px">Теперь поставьте ассистента. Скопируйте команду, вставьте, нажмите Enter:</p>
+      <div class="mac-only"><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+      <div class="win-only"><div class="code">irm https://claude.ai/install.ps1 | iex</div></div>
 
       <div class="warn"><b>На этом спотыкаются все:</b> после установки полностью закройте окно терминала и откройте новое. Это нужно, чтобы система увидела свежепоставленную программу. Не закроете — следующий шаг выдаст «command not found».</div>
       <p>В новом окне проверьте установку:</p>
@@ -198,7 +206,7 @@
       <div class="warn"><b>Ключевой момент:</b> ассистент видит только ту папку, из которой запущен. Запустите его из папки курса — иначе он не найдёт учебные материалы.</div>
       <ul class="clean">
         <li><b>Десктоп-приложение:</b> откройте в нём папку курса как рабочую.</li>
-        <li><b>Через терминал:</b> откройте папку курса в проводнике, правой кнопкой → «New Terminal at Folder» (Mac) / «Открыть в терминале» (Windows), затем наберите <span class="kbd">claude</span>. Или вручную:</li>
+        <li><b>Через терминал:</b> откройте папку курса в проводнике, правой кнопкой → <span class="mac-only">«New Terminal at Folder»</span><span class="win-only">«Открыть в терминале»</span>, затем наберите <span class="kbd">claude</span>. Или вручную:</li>
       </ul>
       <div class="code">cd путь/к/папке/курса
 claude</div>
@@ -218,6 +226,15 @@ claude</div>
 
   </div>
 </div>
+
+<script>
+(function(){
+  var b=document.body, btns=document.querySelectorAll('.ostoggle button');
+  function set(os){b.setAttribute('data-os',os);btns.forEach(function(x){x.classList.toggle('active',x.getAttribute('data-os')===os);});}
+  btns.forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-os'));});});
+  set(/Win/i.test(navigator.userAgent||navigator.platform||'')?'win':'mac');
+})();
+</script>
 
 </body>
 </html>
