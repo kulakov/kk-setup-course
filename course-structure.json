@@ -9,6 +9,19 @@
     "Скилы помогают обобщать данные, но НИКОГДА не делают выводы за команду.",
     "Голос Алексея: сухо, прямо, тире-паузы, самоирония, без эмодзи, без «вы должны»."
   ],
+  "gettingStarted": {
+    "id": "0",
+    "name": "До курса",
+    "format": "guide",
+    "note": "Письменный онбординг ДО запуска ассистента. Структура — с проверенного ccforpms.com. Слэш-команд нет.",
+    "steps": [
+      { "id": "0.0", "title": "Введение", "path": "lesson-modules/0-getting-started/0.0-vvedenie.md" },
+      { "id": "0.1", "title": "Установка", "path": "lesson-modules/0-getting-started/0.1-ustanovka.md" },
+      { "id": "0.2", "title": "Старт", "path": "lesson-modules/0-getting-started/0.2-start.md" }
+    ],
+    "index": "lesson-modules/0-getting-started/INSTALL.md",
+    "handoff": "/kk-1-1"
+  },
   "levels": [
     {
       "id": "1",
